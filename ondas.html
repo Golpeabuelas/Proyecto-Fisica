@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Qué son las ondas? — Física</title>
+    <link rel="stylesheet" href="ondas.css">
+    <script src="ondas.js" defer></script>
+</head>
+<body>
+    <div class="pagina">
+        <header class="encabezado">
+            <div class="badge_engrane">
+                <div class="engrane_mini" aria-hidden="true">
+                    <span class="diente_mini d1"></span>
+                    <span class="diente_mini d2"></span>
+                    <span class="diente_mini d3"></span>
+                    <span class="diente_mini d4"></span>
+                    <span class="centro_mini"></span>
+                </div>
+                <span class="etiqueta_modulo">· Conceptos básicos</span>
+            </div>
+
+            <a href="index.html" class="btn_volver">← Volver al tablero</a>
+        </header>
+
+        <section class="hero revelar">
+            <div class="hero_texto">
+                <h1>Ondas, <span class="resaltado">¿qué son?</span></h1>
+                <p class="lead">
+                    Una onda es una perturbación que viaja a través del espacio o de un medio y
+                    <strong>transporta energía de un lugar a otro.
+                </p>
+                <div class="controles_onda">
+                    <button type="button" class="btn_pill activo" data-parte="todas">Ver todo</button>
+                    <button type="button" class="btn_pill" data-parte="cresta">Cresta</button>
+                    <button type="button" class="btn_pill" data-parte="valle">Valle</button>
+                    <button type="button" class="btn_pill" data-parte="amplitud">Amplitud</button>
+                    <button type="button" class="btn_pill" data-parte="longitud">Longitud de onda</button>
+                </div>
+            </div>
+
+            <div class="visor_onda">
+                <div class="marco_pantalla">
+                    <div class="pantalla_onda">
+                        <canvas id="canvasOndaInfo"></canvas>
+                        <div class="leyenda_parte" id="leyendaParte">
+                            Mostrando todas las partes de una onda periódica
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="tarjeta_idea revelar">
+            <div class="idea_contenido">
+                <h2>Viaja la energía, no el material</h2>
+                <p>
+                    Imagina una botella de mensaje pirata en el mar, cuando pasa una onda, la ola, la botella sube y baja en su mismo sitio mientras el pulso de movimiento avanza. 
+                </p>
+            </div>
+        </section>
+
+        <section class="seccion_partes revelar">
+            <div class="encabezado_seccion">
+                <h2>Partes más importantes de una onda</h2>
+                <p>Toca cualquier tarjeta para enfocar ese elemento en la onda de arriba.</p>
+            </div>
+
+            <div class="grid_partes">
+                <article class="tarjeta_parte" data-parte="cresta">
+                    <div class="chip_color terracota">Punto alto</div>
+                    <h3>Cresta</h3>
+                    <p>
+                        Es el punto más elevado que alcanza la onda por encima de su línea de
+                        equilibrio o reposo.
+                    </p>
+                </article>
+
+                <article class="tarjeta_parte" data-parte="valle">
+                    <div class="chip_color salvia">Punto bajo</div>
+                    <h3>Valle</h3>
+                    <p>
+                        Es el punto más bajo al que desciende la onda por debajo de su línea de
+                        equilibrio.
+                    </p>
+                </article>
+
+                <article class="tarjeta_parte" data-parte="amplitud">
+                    <div class="chip_color marron">Intensidad</div>
+                    <h3>Amplitud</h3>
+                    <p>
+                        Es qué tan lejos llega una cresta o un valle desde el centro en reposo. A mayor
+                        amplitud, más energía transporta la onda (por ejemplo, un sonido más fuerte).
+                    </p>
+                </article>
+
+                <article class="tarjeta_parte" data-parte="longitud">
+                    <div class="chip_color beige">Distancia</div>
+                    <h3>Longitud de onda</h3>
+                    <p>
+                        Es la distancia que hay entre dos puntos idénticos y consecutivos del ciclo,
+                        como de una cresta a la siguiente o de un valle al siguiente.
+                    </p>
+                </article>
+
+                <article class="tarjeta_parte" data-parte="todas">
+                    <div class="chip_color terracota">Ritmo</div>
+                    <h3>Frecuencia</h3>
+                    <p>
+                        Indica cuántas ondas completas pasan por un mismo punto en un segundo. Una
+                        frecuencia alta significa ondas muy seguidas; una baja, más espaciadas.
+                    </p>
+                </article>
+
+                <article class="tarjeta_parte" data-parte="todas">
+                    <div class="chip_color salvia">Repetición</div>
+                    <h3>Período</h3>
+                    <p>
+                        Es el tiempo que tarda en completarse una sola oscilación o ciclo de principio
+                        a fin. Es lo opuesto al ritmo de repetición: a mayor período, más lento pasa
+                        cada ciclo.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <section class="seccion_tipos revelar">
+            <h2>Dos formas útiles de clasificarlas</h2>
+            <div class="grid_tipos">
+                <div class="caja_tipo">
+                    <h3>Según si necesitan un medio</h3>
+                    <ul>
+                        <li>
+                            <strong>Mecánicas:</strong> necesitan algo material donde propagarse
+                            (agua, aire, una cuerda o un resorte). Sin medio, no hay onda mecánica.
+                        </li>
+                        <li>
+                            <strong>Electromagnéticas:</strong> no requieren materia y pueden viajar
+                            incluso en el vacío, como la luz visible, las ondas de radio o los rayos X.
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="caja_tipo">
+                    <h3>Según cómo oscilan</h3>
+                    <ul>
+                        <li>
+                            <strong>Transversales:</strong> la vibración ocurre perpendicular a la
+                            dirección en que avanza la onda (arriba y abajo mientras la onda va a la
+                            derecha).
+                        </li>
+                        <li>
+                            <strong>Longitudinales:</strong> las partículas se comprimen y se separan en
+                            la misma dirección en que viaja la onda, como ocurre en el sonido.
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </div>
+</body>
+</html>

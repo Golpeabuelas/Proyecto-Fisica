@@ -1,0 +1,562 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --fondo: #fff6d9;
+    --superficie: #faf3e5;
+    --beige: #f3e6d3;
+    --borde-suave: #e2dac5;
+    --terracota: #d06136;
+    --salvia: #8cae7c;
+    --tinta: #503a2c;
+    --cafe-oscuro: #604735;
+    --pantalla: #edf6f7;
+    --borde-grueso: clamp(2.5px, 0.25vw, 4px);
+}
+
+body {
+    background-color: var(--fondo);
+    color: var(--tinta);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.55;
+    min-height: 100vh;
+    overflow-x: hidden;
+    padding: clamp(16px, 3vw, 38px);
+}
+
+.pagina {
+    max-width: 1220px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(24px, 3.5vw, 42px);
+}
+
+/* ================= ENCABEZADO ================= */
+.encabezado {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.badge_engrane {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background-color: var(--superficie);
+    border: solid var(--borde-suave) 2.5px;
+    border-radius: 999px;
+    padding: 6px 16px 6px 8px;
+}
+
+.engrane_mini {
+    position: relative;
+    width: 30px;
+    height: 30px;
+    border-radius: 100%;
+    background-color: var(--salvia);
+    border: solid var(--tinta) 2.5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: girarAntihorario 8s linear infinite;
+}
+
+.diente_mini {
+    position: absolute;
+    width: 7px;
+    height: 38px;
+    background-color: var(--salvia);
+    border: solid var(--tinta) 2px;
+    border-radius: 3px;
+    z-index: -1;
+}
+
+.diente_mini.d1 { transform: rotate(0deg); }
+.diente_mini.d2 { transform: rotate(45deg); }
+.diente_mini.d3 { transform: rotate(90deg); }
+.diente_mini.d4 { transform: rotate(135deg); }
+
+.centro_mini {
+    width: 10px;
+    height: 10px;
+    border-radius: 100%;
+    background-color: var(--fondo);
+    border: solid var(--tinta) 2px;
+    z-index: 2;
+}
+
+.etiqueta_modulo {
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.nav_acciones {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.btn_nav {
+    text-decoration: none;
+    color: var(--tinta);
+    font-weight: 700;
+    font-size: 0.92rem;
+    background-color: var(--superficie);
+    border: solid var(--tinta) 2.5px;
+    border-radius: 999px;
+    padding: 8px 16px;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.btn_nav:hover {
+    transform: translateY(-2px);
+    background-color: var(--beige);
+}
+
+.btn_nav.btn_principal {
+    background-color: var(--beige);
+}
+
+.btn_nav.btn_principal:hover {
+    background-color: var(--salvia);
+}
+
+/* ================= HERO ================= */
+.hero {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: clamp(20px, 3vw, 36px);
+    align-items: center;
+    background-color: var(--superficie);
+    border: solid var(--tinta) var(--borde-grueso);
+    border-radius: 28px;
+    padding: clamp(22px, 3.5vw, 38px);
+    box-shadow: 0 10px 0 rgba(80, 58, 44, 0.08);
+}
+
+.hero_texto h1 {
+    font-size: clamp(1.9rem, 3.8vw, 3rem);
+    line-height: 1.14;
+    font-weight: 900;
+    margin-bottom: 14px;
+}
+
+.resaltado {
+    color: var(--terracota);
+    text-decoration: underline;
+    text-decoration-thickness: 4px;
+    text-underline-offset: 5px;
+}
+
+.lead {
+    font-size: clamp(0.98rem, 1.2vw, 1.12rem);
+    margin-bottom: 18px;
+}
+
+.pasos_anc {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.paso_chip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background-color: var(--fondo);
+    border: solid var(--borde-suave) 2px;
+    border-radius: 14px;
+    padding: 8px 12px;
+    font-size: 0.92rem;
+    font-weight: 600;
+}
+
+.num_paso {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    border-radius: 100%;
+    background-color: var(--terracota);
+    color: #fffdf7;
+    border: solid var(--tinta) 2px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    display: grid;
+    place-items: center;
+}
+
+.marco_pantalla {
+    background-color: var(--beige);
+    border: solid var(--tinta) var(--borde-grueso);
+    border-radius: 24px;
+    padding: 12px;
+}
+
+.pantalla_anc,
+.pantalla_juego {
+    position: relative;
+    width: 100%;
+    background-color: var(--pantalla);
+    border: solid var(--tinta) 3px;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.pantalla_anc {
+    aspect-ratio: 16 / 10;
+}
+
+.pantalla_juego {
+    aspect-ratio: 16 / 9;
+}
+
+#canvasDemoANC,
+#canvasJuego {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.leyenda_flujo {
+    position: absolute;
+    left: 12px;
+    bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    background-color: rgba(250, 243, 229, 0.95);
+    border: solid var(--tinta) 2px;
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    pointer-events: none;
+}
+
+.dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 100%;
+    margin-right: 4px;
+    border: solid var(--tinta) 1.5px;
+}
+
+.dot.ruido { background-color: var(--terracota); }
+.dot.antirruido { background-color: #3b7a8c; }
+.dot.resultante { background-color: var(--salvia); }
+
+/* ================= SUPERPOSICIÓN ================= */
+.encabezado_seccion {
+    margin-bottom: 16px;
+}
+
+.encabezado_seccion h2 {
+    font-size: clamp(1.5rem, 2.4vw, 2.1rem);
+    font-weight: 850;
+    margin-bottom: 6px;
+}
+
+.grid_superposicion {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.tarjeta_efecto {
+    background-color: var(--superficie);
+    border: solid var(--tinta) var(--borde-grueso);
+    border-radius: 22px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: transform 0.22s ease;
+}
+
+.tarjeta_efecto:hover {
+    transform: translateY(-4px);
+}
+
+.badge_efecto {
+    align-self: flex-start;
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: solid var(--tinta) 2px;
+}
+
+.badge_efecto.constructiva {
+    background-color: var(--terracota);
+    color: #fffdf7;
+}
+
+.badge_efecto.destructiva {
+    background-color: var(--salvia);
+    color: var(--tinta);
+}
+
+.badge_efecto.parcial {
+    background-color: var(--beige);
+    color: var(--tinta);
+}
+
+.tarjeta_efecto h3 {
+    font-size: 1.15rem;
+    font-weight: 800;
+}
+
+/* ================= JUEGO INTERACTIVO ================= */
+.zona_juego {
+    background-color: var(--superficie);
+    border: solid var(--tinta) var(--borde-grueso);
+    border-radius: 28px;
+    padding: clamp(20px, 3vw, 34px);
+    box-shadow: 0 10px 0 rgba(80, 58, 44, 0.08);
+}
+
+.cabecera_juego {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+}
+
+.etiqueta_reto {
+    display: inline-block;
+    background-color: var(--beige);
+    border: solid var(--tinta) 2px;
+    border-radius: 999px;
+    padding: 3px 12px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    margin-bottom: 6px;
+}
+
+.cabecera_juego h2 {
+    font-size: clamp(1.4rem, 2.2vw, 1.95rem);
+    font-weight: 850;
+    margin-bottom: 4px;
+}
+
+.controles_reto {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.btn_pill {
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 0.86rem;
+    color: var(--tinta);
+    background-color: var(--fondo);
+    border: solid var(--tinta) 2px;
+    border-radius: 999px;
+    padding: 7px 14px;
+    transition: transform 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+}
+
+.btn_pill:hover {
+    transform: translateY(-2px);
+    background-color: var(--beige);
+}
+
+.btn_pill.activo {
+    background-color: var(--terracota);
+    color: #fffdf7;
+}
+
+.tablero_juego {
+    display: grid;
+    grid-template-columns: 0.92fr 1.25fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.panel_controles {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.caja_objetivo,
+.caja_ajustes {
+    background-color: var(--fondo);
+    border: solid var(--tinta) 2.5px;
+    border-radius: 20px;
+    padding: 16px;
+}
+
+.caja_objetivo h3,
+.caja_ajustes h3 {
+    font-size: 1.05rem;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.lista_propiedades {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+.lista_propiedades li {
+    background-color: var(--beige);
+    border: solid var(--borde-suave) 2px;
+    border-radius: 12px;
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 0.8rem;
+}
+
+.lista_propiedades strong {
+    font-size: 0.95rem;
+    color: var(--terracota);
+}
+
+.campo_slider {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 14px;
+}
+
+.campo_top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+input[type="range"] {
+    width: 100%;
+    accent-color: var(--terracota);
+    cursor: pointer;
+    height: 8px;
+}
+
+.botones_rapidos {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 6px;
+}
+
+.btn_accion {
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 0.86rem;
+    color: #fffdf7;
+    background-color: var(--cafe-oscuro);
+    border: solid var(--tinta) 2px;
+    border-radius: 12px;
+    padding: 8px 14px;
+    transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.btn_accion:hover {
+    transform: translateY(-2px);
+}
+
+.btn_accion.secundario {
+    background-color: var(--salvia);
+    color: var(--tinta);
+}
+
+.panel_pantalla_juego {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.barra_estado_juego {
+    background-color: var(--fondo);
+    border: solid var(--tinta) 2.5px;
+    border-radius: 18px;
+    padding: 14px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.medidor_etiquetas {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.92rem;
+    font-weight: 800;
+    margin-bottom: 6px;
+}
+
+.pista_barra {
+    width: 100%;
+    height: 14px;
+    background-color: var(--beige);
+    border: solid var(--tinta) 2px;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.relleno_barra {
+    height: 100%;
+    width: 0%;
+    background-color: var(--salvia);
+    transition: width 0.25s ease, background-color 0.25s ease;
+}
+
+.feedback_juego {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--tinta);
+}
+
+/* ================= ANIMACIONES ================= */
+.revelar {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.revelar.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@keyframes girarAntihorario {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(-360deg); }
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 960px) {
+    .hero,
+    .tablero_juego {
+        grid-template-columns: 1fr;
+    }
+
+    .grid_superposicion {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 560px) {
+    .lista_propiedades {
+        grid-template-columns: 1fr;
+    }
+}

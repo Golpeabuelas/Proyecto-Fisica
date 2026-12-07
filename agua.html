@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Piedras en el agua — Física</title>
+    <link rel="stylesheet" href="agua.css">
+    <script src="agua.js" defer></script>
+</head>
+<body>
+    <div class="pagina">
+        <!-- Encabezado -->
+        <header class="encabezado">
+            <div class="badge_engrane">
+                <div class="engrane_mini" aria-hidden="true">
+                    <span class="diente_mini d1"></span>
+                    <span class="diente_mini d2"></span>
+                    <span class="diente_mini d3"></span>
+                    <span class="diente_mini d4"></span>
+                    <span class="centro_mini"></span>
+                </div>
+                <span class="etiqueta_modulo">· Ondas en el agua, por que salen circulos</span>
+            </div>
+
+            <nav class="nav_acciones">
+                <a href="index.html" class="btn_nav btn_principal">← Volver al tablero</a>
+            </nav>
+        </header>
+
+        <!-- Hero -->
+        <section class="hero revelar">
+            <div class="hero_texto">
+                <h1>Piedras en el <span class="resaltado">agua</span></h1>
+                <p class="lead">
+                    Cuando avientas una piedrita a un estanque en calma, el golpe empuja hacia abajo
+                    una pequeña porción de agua. El líquido reacciona intentando volver a su nivel y
+                    empuja al agua vecina, creando <strong>anillos que se expanden en círculos</strong>.
+                </p>
+                <div class="pildoras_rapidas">
+                    <span class="pildora">Frentes circulares en 2D</span>
+                    <span class="pildora">La energía se reparte al crecer</span>
+                    <span class="pildora">Dos piedras = cruce de anillos</span>
+                </div>
+            </div>
+
+            <div class="visor_estanque">
+                <div class="marco_pantalla">
+                    <div class="estanque_demo">
+                        <canvas id="canvasDemoAgua"></canvas>
+                        <div class="etiqueta_visor">
+                            Impacto local → expansión circular 
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Explicación: por qué pasa -->
+        <section class="seccion_explicacion revelar">
+            <div class="encabezado_seccion">
+                <h2>¿Por qué pasa exactamente esto?</h2>
+            </div>
+
+            <div class="grid_razones">
+                <article class="tarjeta_razon">
+                    <div class="chip salvia">1. Inercia y restauración</div>
+                    <h3>¿Por qué sube y baja el agua?</h3>
+                    <p>
+                        Al caer la piedra, hunde el agua del punto de impacto y levanta un borde a su
+                        alrededor. La gravedad y la cohesión del agua intentan nivelar la superficie,
+                        pero el agua lleva movimiento (inercia), se pasa del punto de equilibrio y
+                        oscila arriba y abajo mientras pasa la perturbación.
+                    </p>
+                </article>
+
+                <article class="tarjeta_razon">
+                    <div class="chip terracota">2. Simetría radial</div>
+                    <h3>¿Por qué salen círculos y no una sola línea?</h3>
+                    <p>
+                        El golpe ocurre en un punto y el agua es uniforme en todas direcciones de la
+                        superficie. Como la perturbación viaja a la misma velocidad hacia todos lados,
+                        los puntos alcanzados en el mismo instante forman un <strong>círculo</strong>.
+                    </p>
+                </article>
+
+                <article class="tarjeta_razon">
+                    <div class="chip beige">3. Reparto de energía</div>
+                    <h3>¿Por qué los anillos se hacen más débiles al alejarse?</h3>
+                    <p>
+                        A medida que el círculo crece, la misma energía inicial se distribuye sobre una
+                        circunferencia cada vez más larga (y además hay fricción). Al repartirse en más
+                        espacio, la altura de las ondas va disminuyendo hasta apagarse.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <!-- Laboratorio interactivo: avienta piedritas -->
+        <section class="zona_estanque revelar" id="estanqueInteractivo">
+            <div class="cabecera_estanque">
+                <div>
+                    <span class="etiqueta_reto">Simulador interactivo · Estanque</span>
+                    <h2>Avienta piedritas y observa los anillos</h2>
+                    <p>
+                        Haz clic o toca en cualquier parte del agua para lanzar una piedra. Prueba con
+                        piedras grandes, dos puntos a la vez o goteo continuo.
+                    </p>
+                </div>
+
+                <div class="controles_estanque">
+                    <button type="button" class="btn_pill activo" data-tamano="chica">Piedra chica</button>
+                    <button type="button" class="btn_pill" data-tamano="mediana">Piedra mediana</button>
+                    <button type="button" class="btn_pill" data-tamano="grande">Piedra grande</button>
+                </div>
+            </div>
+
+            <div class="contenedor_simulador">
+                <div class="marco_pantalla">
+                    <div class="estanque_interactivo">
+                        <canvas id="canvasEstanque"></canvas>
+                        <div class="ayuda_clic">Toca o haz clic en el agua para lanzar una piedrita</div>
+                    </div>
+                </div>
+
+                <div class="barra_controles_inferiores">
+                    <div class="botones_modo">
+                        <button type="button" class="btn_accion" id="btnDosPiedras">Lanzar 2 piedras</button>
+                        <button type="button" class="btn_accion secundario" id="btnGoteo">Goteo continuo: OFF</button>
+                        <button type="button" class="btn_accion limpiar" id="btnLimpiarAgua">Calmar agua</button>
+                    </div>
+                    <p class="nota_pie" id="contadorImpactos">
+                        Piedras lanzadas: <strong>0</strong> · Observa dónde chocan los anillos de distintas fuentes.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </div>
+</body>
+</html>

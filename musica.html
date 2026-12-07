@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instrumentos, octavas y notas — Física</title>
+    <link rel="stylesheet" href="musica.css">
+    <script src="musica.js" defer></script>
+</head>
+<body>
+    <div class="pagina">
+        <!-- Encabezado -->
+        <header class="encabezado">
+            <div class="badge_engrane">
+                <div class="engrane_mini" aria-hidden="true">
+                    <span class="diente_mini d1"></span>
+                    <span class="diente_mini d2"></span>
+                    <span class="diente_mini d3"></span>
+                    <span class="diente_mini d4"></span>
+                    <span class="centro_mini"></span>
+                </div>
+                <span class="etiqueta_modulo">· Musica y octavas</span>
+            </div>
+
+            <nav class="nav_acciones">
+                <a href="index.html" class="btn_nav btn_principal">← Volver al tablero</a>
+            </nav>
+        </header>
+
+        <!-- Hero -->
+        <section class="hero revelar">
+            <div class="hero_texto">
+                <h1>Instrumentos, <span class="resaltado">octavas</span> y música</h1>
+                <p class="lead">
+                    La música no es magia: es física de ondas ordenadas. Cuando una cuerda vibra, una
+                    columna de aire oscila o un parche golpea, manda ondas de presión al aire. Lo que
+                    tu cerebro interpreta como <strong>tono grave o agudo</strong> depende directamente de
+                    qué tan rápido vibra esa onda.
+                </p>
+                <div class="pildoras_rapidas">
+                    <span class="pildora">Más rápido = más agudo</span>
+                    <span class="pildora">Más lento = más grave</span>
+                    <span class="pildora">Doble frecuencia = misma nota una octava arriba</span>
+                </div>
+            </div>
+
+            <div class="visor_octava">
+                <div class="marco_pantalla">
+                    <div class="pantalla_octava">
+                        <canvas id="canvasOctavaDemo"></canvas>
+                        <div class="etiqueta_visor">
+                            Octava: <strong>f</strong> → <strong>2f</strong> (el doble de ciclos en el mismo tramo)
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="seccion_teoria revelar">
+            <div class="encabezado_seccion">
+                <h2>Curiosidades de las octavas y la música</h2>
+                <p>Por qué las notas se repiten y por qué ciertos sonidos se llevan tan bien entre sí.</p>
+            </div>
+
+            <div class="grid_teoria">
+                <article class="tarjeta_teoria">
+                    <div class="chip salvia">La trampa de la octava</div>
+                    <h3>Duplicar o partir a la mitad</h3>
+                    <p>
+                        Si tocas una nota a <strong>220 Hz</strong> y luego tocas a
+                        <strong>440 Hz</strong>, no suena igual de grave, pero tu oído las
+                        siente como "la misma nota" en distinto registro. Subir una octava es
+                        <strong>multiplicar la frecuencia por 2</strong>; bajar una octava es
+                        <strong>dividirla entre 2</strong>.
+                    </p>
+                </article>
+
+                <article class="tarjeta_teoria">
+                    <div class="chip terracota">12 notas por octava</div>
+                    <h3>¿Por qué no van de 10 en 10?</h3>
+                    <p>
+                        Nuestro oído no percibe frecuencias de forma lineal (sumando de 50 en 50 Hz),
+                        sino proporcional. La escala occidental divide cada octava en
+                        <strong>12 semitonos</strong> espaciados de manera que cada paso multiplica la
+                        frecuencia por el mismo factor constante. Por eso el patrón se repite igual en
+                        cualquier altura.
+                    </p>
+                </article>
+
+                <article class="tarjeta_teoria">
+                    <div class="chip beige">Armónicos y timbre</div>
+                    <h3>¿Por qué una guitarra no suena como una flauta?</h3>
+                    <p>
+                        Aunque una guitarra y una flauta toquen exactamente la misma nota (por ejemplo
+                        440 Hz), no suenan idénticas. Además de la vibración principal, los
+                        instrumentos generan vibraciones secundarias más rápidas (armónicos) que le dan
+                        a cada uno su <strong>timbre</strong> característico.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <section class="zona_juego revelar" id="juegoNotas">
+            <div class="cabecera_juego">
+                <div>
+                    <span class="etiqueta_reto">Reto acústico · Afinación de onda</span>
+                    <h2>Juego: recrea la nota musical</h2>
+                    <p>
+                        Escucha la nota objetivo, ajusta tu frecuencia y onda para acercarte lo más
+                        posible, y revisa qué nota lograste y qué tan afinado te quedó.
+                    </p>
+                </div>
+
+                <div class="acciones_objetivo">
+                    <button type="button" class="btn_accion" id="btnEscucharObjetivo">♪ Escuchar objetivo</button>
+                    <button type="button" class="btn_accion secundario" id="btnNuevaNota">↻ Nueva nota</button>
+                </div>
+            </div>
+
+            <div class="tablero_juego">
+                <div class="panel_controles">
+                    <div class="caja_objetivo">
+                        <span class="mini_tag">Nota objetivo</span>
+                        <div class="nota_objetivo_box">
+                            <strong id="nombreNotaObjetivo">La 4 (A4)</strong>
+                            <span id="freqNotaObjetivo" class="hide">440.0 Hz</span>
+                        </div>
+                    </div>
+
+                    <div class="caja_ajustes">
+                        <h3>Tu generador de onda</h3>
+
+                        <label class="campo_slider">
+                            <div class="campo_top">
+                                <span>Frecuencia</span>
+                                <strong id="valFreqActual">330.0 Hz</strong>
+                            </div>
+                            <input type="range" id="sliderFreq" min="130" max="880" step="0.5" value="330">
+                        </label>
+
+                        <div class="ajuste_fino">
+                            <button type="button" class="btn_ajuste" id="btnMenos1Hz">-1 Hz</button>
+                            <button type="button" class="btn_ajuste" id="btnMas1Hz">+1 Hz</button>
+                            <button type="button" class="btn_ajuste" id="btnOctavaAbajo">÷2 (1 octava abajo)</button>
+                            <button type="button" class="btn_ajuste" id="btnOctavaArriba">×2 (1 octava arriba)</button>
+                        </div>
+
+                        <div class="selector_onda">
+                            <span>Forma de onda:</span>
+                            <div class="botones_onda">
+                                <button type="button" class="btn_onda activo" data-onda="sine">Senoidal</button>
+                                <button type="button" class="btn_onda" data-onda="triangle">Triangular</button>
+                                <button type="button" class="btn_onda" data-onda="sawtooth">Sierra suave</button>
+                            </div>
+                        </div>
+
+                        <div class="botones_audio_evaluar">
+                            <button type="button" class="btn_accion" id="btnEscucharTuya">▶ Escuchar tu onda</button>
+                            <button type="button" class="btn_accion evaluar" id="btnEvaluarNota">✓ Evaluar nota</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Panel visual y resultado -->
+                <div class="panel_resultado">
+                    <div class="marco_pantalla">
+                        <div class="pantalla_juego">
+                            <canvas id="canvasJuegoNotas"></canvas>
+                            <div class="leyenda_ondas">
+                                <span><i class="swatch objetivo"></i> Objetivo</span>
+                                <span><i class="swatch tuya"></i> Tu onda</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tarjeta_resultado" id="tarjetaResultado">
+                        <div class="resultado_top">
+                            <div>
+                                <span class="mini_tag">Nota que obtuviste</span>
+                                <h3 id="notaDetectada">—</h3>
+                            </div>
+                            <div class="badge_precision" id="precisionBadge">Sin evaluar</div>
+                        </div>
+                        <p id="mensajeResultado">
+                            Mueve la frecuencia o escucha ambas notas y pulsa <strong>Evaluar nota</strong> para ver tu resultado.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</body>
+</html>

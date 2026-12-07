@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cancelación de ruido y superposición — Física</title>
+    <link rel="stylesheet" href="cancelacion.css">
+    <script src="cancelacion.js" defer></script>
+</head>
+<body>
+    <div class="pagina">
+        <!-- Encabezado -->
+        <header class="encabezado">
+            <div class="badge_engrane">
+                <div class="engrane_mini" aria-hidden="true">
+                    <span class="diente_mini d1"></span>
+                    <span class="diente_mini d2"></span>
+                    <span class="diente_mini d3"></span>
+                    <span class="diente_mini d4"></span>
+                    <span class="centro_mini"></span>
+                </div>
+                <span class="etiqueta_modulo">· Cancelacion por superposición </span>
+            </div>
+
+            <nav class="nav_acciones">
+                <a href="index.html" class="btn_nav btn_principal">← Volver al tablero</a>
+            </nav>
+        </header>
+
+        <!-- Hero -->
+        <section class="hero revelar">
+            <div class="hero_texto">
+                <h1>Cancelación de ruido en <span class="resaltado">audífonos</span></h1>
+                <p class="lead">
+                    Los audífonos con cancelación activa de ruido no bloquean el sonido solo con
+                    esponja: escuchan el ruido ambiental, lo analizan como onda y emiten una
+                    <strong>onda espejo invertida</strong> para neutralizarlo antes de que llegue a tu oído.
+                </p>
+                <div class="pasos_anc">
+                    <div class="paso_chip">
+                        <span class="num_paso">1</span>
+                        <span>El micrófono capta la onda de ruido</span>
+                    </div>
+                    <div class="paso_chip">
+                        <span class="num_paso">2</span>
+                        <span>El chip invierte la fase (180°)</span>
+                    </div>
+                    <div class="paso_chip">
+                        <span class="num_paso">3</span>
+                        <span>Se suman y se atenúan en el oído</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="visor_anc">
+                <div class="marco_pantalla">
+                    <div class="pantalla_anc">
+                        <canvas id="canvasDemoANC"></canvas>
+                        <div class="leyenda_flujo">
+                            <span class="dot ruido"></span> Ruido
+                            <span class="dot antirruido"></span> Anti-ruido
+                            <span class="dot resultante"></span> Resultante
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="seccion_superposicion revelar">
+            <div class="encabezado_seccion">
+                <h2>El principio de superposición</h2>
+                <p>
+                    Cuando dos o más ondas coinciden en la misma región del espacio y al mismo tiempo,
+                    el desplazamiento total de la energía es la <strong>suma directa</strong> de cada onda por separado.
+                </p>
+            </div>
+
+            <div class="grid_superposicion">
+                <article class="tarjeta_efecto">
+                    <div class="badge_efecto constructiva">Interferencia constructiva</div>
+                    <h3>Mismo ritmo, misma dirección</h3>
+                    <p>
+                        Cuando las crestas de una onda coinciden con las crestas de la otra (y los
+                        valles con los valles), se refuerzan: la onda resultante crece y alcanza mayor
+                        amplitud.
+                    </p>
+                </article>
+
+                <article class="tarjeta_efecto">
+                    <div class="badge_efecto destructiva">Interferencia destructiva</div>
+                    <h3>Cresta contra valle</h3>
+                    <p>
+                        Cuando una onda sube justo donde la otra baja con la misma amplitud y frecuencia,
+                        se oponen y se cancelan entre sí: la onda resultante se aplana o desaparece.
+                    </p>
+                </article>
+
+                <article class="tarjeta_efecto">
+                    <div class="badge_efecto parcial">Interferencia parcial</div>
+                    <h3>A la mitad</h3>
+                    <p>
+                        Si no coinciden del todo en amplitud, frecuencia o fase, al atravesarse crean
+                        una onda mixta: más suave o más irregular, pero no totalmente cancelada.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <section class="zona_juego revelar" id="juegoSuperposicion">
+            <div class="cabecera_juego">
+                <div>
+                    <span class="etiqueta_reto" id="etiquetaReto">Reto 1 de 3 · Cancelación total</span>
+                    <h2>Juego: forma tu onda y observa qué pasa al atravesarse</h2>
+                    <p id="instruccionReto">
+                        Observa la onda de ruido en pantalla y ajusta tu onda para cancelarla al máximo.
+                    </p>
+                </div>
+
+                <div class="controles_reto">
+                    <button type="button" class="btn_pill activo" data-reto="0">Reto 1: Cancelar</button>
+                    <button type="button" class="btn_pill" data-reto="1">Reto 2: Amplificar</button>
+                    <button type="button" class="btn_pill" data-reto="2">Reto 3: Ruido grave</button>
+                </div>
+            </div>
+
+            <div class="tablero_juego">
+                <!-- Columna izquierda: propiedades de la onda objetivo y controles del jugador -->
+                <div class="panel_controles">
+                    <div class="caja_objetivo">
+                        <h3>Onda de ruido detectada</h3>
+                        <ul class="lista_propiedades" id="propiedadesRuido">
+                            <li><span>Amplitud:</span> <strong id="propAmp">65%</strong></li>
+                            <li><span>Frecuencia:</span> <strong id="propFreq">2 ciclos</strong></li>
+                            <li><span>Fase inicial:</span> <strong id="propFase">0°</strong></li>
+                        </ul>
+                    </div>
+
+                    <div class="caja_ajustes">
+                        <h3>Tu onda (para cruzarla)</h3>
+
+                        <label class="campo_slider">
+                            <div class="campo_top">
+                                <span>Amplitud de tu onda</span>
+                                <strong id="valAmpJugador">50%</strong>
+                            </div>
+                            <input type="range" id="sliderAmp" min="0" max="100" step="5" value="50">
+                        </label>
+
+                        <label class="campo_slider">
+                            <div class="campo_top">
+                                <span>Frecuencia (ondas visibles)</span>
+                                <strong id="valFreqJugador">2.0 ciclos</strong>
+                            </div>
+                            <input type="range" id="sliderFreq" min="1" max="5" step="0.5" value="2">
+                        </label>
+
+                        <label class="campo_slider">
+                            <div class="campo_top">
+                                <span>Desfase de tu onda</span>
+                                <strong id="valFaseJugador">0°</strong>
+                            </div>
+                            <input type="range" id="sliderFase" min="0" max="360" step="15" value="0">
+                        </label>
+
+                        <div class="botones_rapidos">
+                            <button type="button" class="btn_accion" id="btnInvertirFase">+180° (Invertir)</button>
+                            <button type="button" class="btn_accion secundario" id="btnIgualarRuido">Copiar onda</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna derecha: pantalla de superposición y medidor de resultado -->
+                <div class="panel_pantalla_juego">
+                    <div class="marco_pantalla">
+                        <div class="pantalla_juego">
+                            <canvas id="canvasJuego"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="barra_estado_juego">
+                        <div class="medidor_wrap">
+                            <div class="medidor_etiquetas">
+                                <span id="etiquetaMedidor">Cancelación de ruido</span>
+                                <strong id="porcentajeResultado">0%</strong>
+                            </div>
+                            <div class="pista_barra">
+                                <div class="relleno_barra" id="rellenoBarra"></div>
+                            </div>
+                        </div>
+
+                        <div class="feedback_juego" id="feedbackJuego">
+                            Ajusta amplitud, frecuencia y desfase para ver cómo se suman ambas ondas.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</body>
+</html>
